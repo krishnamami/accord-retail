@@ -1,0 +1,4 @@
+/* Forecast Change Response use case page. Scoped to .ucfc; shares the .ucs base styles and keyframes from use-case-stock.css. */
+#accord-retail-preview .ucfc{gap:22px}
+@media (prefers-reduced-motion: reduce){#accord-retail-preview .ucfc *{animation:none!important}}
+@media(max-width:720px){#accord-retail-preview .ucfc nav[aria-label="Workbench queues"]{max-width:none!important;border-right:0!important;border-bottom:1px solid #e3ebe5}#accord-retail-preview .ucfc h1{font-size:34px!important}}

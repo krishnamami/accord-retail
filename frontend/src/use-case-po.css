@@ -1,0 +1,5 @@
+/* PO & Shipment Exceptions use case page. Scoped to .ucpo; shares the .ucs base styles and keyframes from use-case-stock.css. */
+@keyframes poFlow{from{top:-6px}to{top:16px}}
+#accord-retail-preview .ucpo{gap:22px}
+@media (prefers-reduced-motion: reduce){#accord-retail-preview .ucpo *{animation:none!important}}
+@media(max-width:720px){#accord-retail-preview .ucpo nav[aria-label="Workbench queues"]{max-width:none!important;border-right:0!important;border-bottom:1px solid #e3ebe5}}

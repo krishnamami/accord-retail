@@ -1,0 +1,14 @@
+/* Stock & Replenishment use case page. Scoped to .ucs so it does not leak into the landing page. */
+#accord-retail-preview .ucs{color-scheme:light;background:#fff;color:#10241b;font:15px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;gap:22px;min-width:0}
+#accord-retail-preview .ucs :is(h1,h2,h3,p){margin:0}
+#accord-retail-preview .ucs dt{color:inherit}
+#accord-retail-preview .ucs summary{cursor:pointer}
+#accord-retail-preview .ucs textarea{font:inherit}
+@keyframes wbInA{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes wbInB{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes wbFill{from{width:0}to{width:100%}}
+@media (prefers-reduced-motion: reduce){#accord-retail-preview .ucs *{animation:none!important}}
+@media(max-width:720px){#accord-retail-preview .ucs nav[aria-label="Workbench queues"]{max-width:none!important;border-right:0!important;border-bottom:1px solid #e3ebe5}}
+/* The use-case view shows one workbench page at a time, full width. */
+#accord-retail-preview .ar-usecase-view{max-width:1320px;margin:0 auto;min-width:0}
+#accord-retail-preview .ar-usecase-view>[hidden]{display:none}
