@@ -23,35 +23,88 @@ export const IMPACT = {
  },
  "markdown": {
   "rate": {
-   "central": 0.0265,
+   "central": 0.0371,
    "low": 0.001,
    "high": 0.0806,
    "nights": 12,
    "writeoff_share_of_sales": 0.082
   },
   "cases": 4666,
+  "batches": 3035,
   "recommended": 66,
   "held": 211,
-  "writeoff_units_avoided": 2092,
-  "writeoff_cost_avoided_usd": 3024,
+  "batches_marked_down": 51,
+  "writeoff_units_avoided": 1647,
+  "writeoff_cost_avoided_usd": 2387,
+  "profit_vs_keep_usd": {
+   "low": 1639,
+   "central": 2180,
+   "high": 2048
+  },
+  "baselines": {
+   "habit_30_at_2_days": {
+    "batches": 140,
+    "low_profit": -2062,
+    "low_wo_cost": 1749,
+    "central_profit": -3438,
+    "central_wo_cost": 1476,
+    "high_profit": -5025,
+    "high_wo_cost": 835,
+    "wo_units": 534
+   },
+   "habit_30_at_3_days": {
+    "batches": 811,
+    "low_profit": -19242,
+    "low_wo_cost": 10113,
+    "central_profit": -28268,
+    "central_wo_cost": 7448,
+    "high_profit": -34562,
+    "high_wo_cost": 5188,
+    "wo_units": 2681
+   }
+  },
   "no_person": 3996,
   "no_person_pct": 86
  },
  "forecast": {
   "rate": {
-   "central": 0.0061,
-   "low": 0.0,
-   "high": 0.0132,
+   "central": 0.0077,
+   "low": 0.0028,
+   "high": 0.016,
    "nights": 11,
    "baseline_lost_share": 0.0875
   },
-  "lost_sales_avoided_usd": 4036,
-  "short_units_avoided": 1023,
-  "short_change_all": "-11.5%",
+  "release": 32,
+  "cover": {
+   "min": 0.1704,
+   "max": 0.2353
+  },
+  "released_usd": 5114,
+  "released_lines": 151,
+  "released_units": 1286,
+  "released_short_change": "14.4%",
+  "suggested_usd": 3066,
+  "suggested_lines": 28,
+  "short_units_planned": 8926,
   "lines": 480,
-  "no_person": 462,
-  "no_person_pct": 96,
-  "resplit": 104
+  "no_person": 433,
+  "no_person_pct": 90,
+  "resplit": 165,
+  "escalated": 39,
+  "donor_moves": 316,
+  "donor_below_buffer": 0,
+  "units_moved": 3661,
+  "baseline_gap_fill": {
+   "short_avoided": 2679,
+   "changed_lines": 431,
+   "units_moved": 10893,
+   "donor_below_buffer": 74
+  },
+  "baseline_proportional": {
+   "short_avoided": 171,
+   "changed_lines": 427,
+   "donor_below_buffer": 297
+  }
  },
  "prices": "simulated (staging/wb03-sim-1/products.json); stock at unit cost, sales at selling price"
 };

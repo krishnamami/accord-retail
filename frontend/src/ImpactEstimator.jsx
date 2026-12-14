@@ -11,17 +11,17 @@ const SETUP = {
     input: "Annual sales of fresh products delivered daily from your DC",
     unit: "$M a year", start: 100,
     rate: IMPACT.forecast.rate,
-    result: "in sales a year that re-splitting tonight’s deliveries would recover",
-    formula: (r) => `your sales × ${pct(r.central, 2)} of demand recovered (measured over ${r.nights} nights; individual nights ranged ${pct(r.low)}–${pct(r.high)})`,
-    caveat: (r) => `Measured against store splits fixed two to four days ahead, which lost ${pct(r.baseline_lost_share)} of demand in this test. If your splits are already closer to tomorrow’s demand, expect less.`,
+    result: "in sales a year that re-splits released overnight would recover",
+    formula: (r) => `your sales × ${pct(r.central, 2)} of demand recovered by released re-splits (measured over ${r.nights} nights; individual nights ranged ${pct(r.low)}–${pct(r.high)})`,
+    caveat: (r) => `Measured against store splits fixed two to four days ahead, which lost ${pct(r.baseline_lost_share)} of demand in this test. If your splits are already closer to tomorrow’s demand, expect less. Excludes the partial re-splits Accord only suggests.`,
   },
   markdown: {
     input: "Annual fresh write-offs, at cost",
     unit: "$M a year", start: 5,
     rate: IMPACT.markdown.rate,
     result: "less written off a year, at cost",
-    formula: (r) => `your write-offs × ${pct(r.central)} fewer (measured over ${r.nights} nights; individual nights ranged ${pct(r.low)}–${pct(r.high)})`,
-    caveat: (r) => `Measured against keeping the full price, not against your current markdown habits, so this is an upper estimate. Write-offs ran at ${pct(r.writeoff_share_of_sales)} of sales in this test.`,
+    formula: (r) => `your write-offs × ${pct(r.central)} fewer (each batch counted once; measured over ${r.nights} nights; individual nights ranged ${pct(r.low)}–${pct(r.high)})`,
+    caveat: (r) => `Measured against keeping the full price. A fixed habit rule (30% off with 2 days left) cut write-offs too but lost margin overall, so if you already mark down by habit, the gain shows up as margin more than as write-off. Write-offs ran at ${pct(r.writeoff_share_of_sales)} of sales in this test.`,
   },
 };
 

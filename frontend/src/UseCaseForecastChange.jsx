@@ -67,15 +67,15 @@ function FlowVisual() {
         <path d="M106 184 C150 184 160 226 214 226" stroke="#9fb3bf" strokeWidth="1.5" fill="none" />
         {box(214, 84, 146, 58, "#3a1c14", "#e8826a")}
         <text x="226" y="105" fontSize="12" fontWeight="700">Store 151</text>
-        <text x="226" y="122" fontSize="10" fill="#f3c2b5">forecast 31 · would have 24</text>
-        <text x="226" y="135" fontSize="10" fill="#f3c2b5">7 short tomorrow</text>
+        <text x="226" y="122" fontSize="10" fill="#f3c2b5">forecast 31, plan for 38 · has 24</text>
+        <text x="226" y="135" fontSize="10" fill="#f3c2b5">14 short tomorrow</text>
         {box(214, 198, 146, 58, "#13302a", "#2f8a5f")}
         <text x="226" y="219" fontSize="12" fontWeight="700">Store 182</text>
-        <text x="226" y="236" fontSize="10" fill="#bfe3cc">forecast 32 · plenty on hand</text>
-        <text x="226" y="249" fontSize="10" fill="#bfe3cc">still 51 left after giving 7</text>
+        <text x="226" y="236" fontSize="10" fill="#bfe3cc">plan for 39 · plenty on hand</text>
+        <text x="226" y="249" fontSize="10" fill="#bfe3cc">still 37 left after giving 14</text>
         <path d="M300 196 L300 146" stroke="#f0b866" strokeWidth="3" markerEnd="url(#fa)" />
         <defs><marker id="fa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0b866" /></marker></defs>
-        <rect x="308" y="160" width="56" height="22" rx="11" fill="#f0b866" /><text x="336" y="175" fontSize="11" fontWeight="700" fill="#3b2500" textAnchor="middle">7 units</text>
+        <rect x="308" y="160" width="56" height="22" rx="11" fill="#f0b866" /><text x="336" y="175" fontSize="11" fontWeight="700" fill="#3b2500" textAnchor="middle">14 units</text>
         <text x="190" y="286" fontSize="11" fill="#b9c8d1" textAnchor="middle">Real case from the preview run · Sun 23 Jun, SKU 486</text>
       </g>
     </svg>
@@ -130,6 +130,7 @@ export default function UseCaseForecastChange() {
   const rest = it.stores.filter((s) => s.change === 0 && !s.short);
   const shownStores = st.all || picked.key !== "resplit" ? it.stores : it.stores.filter((s) => s.change !== 0 || s.short);
   const needsSupply = usd(r.lost_sales_planned_usd - r.lost_sales_avoided_usd);
+  const rel = r.released, sug = r.suggested_step7;
   const recLabel = picked.key === "resplit" ? "RELEASED WITHIN POLICY · DEMAND PLANNER REVIEWS AT 8:00" : "RECOMMENDED DECISION · " + it.owner.toUpperCase();
   const pill = (h) => "background: #13573b; color: #fff; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 7px; flex: none";
 
@@ -237,17 +238,17 @@ export default function UseCaseForecastChange() {
                 <div style={css("display: flex; flex-direction: column; gap: 8px")}>
                   <p style={css(label)}>STORES ON THIS LINE · UNITS</p>
                   <div style={css("overflow-x: auto")}><table style={css("width: 100%; border-collapse: collapse; font-size: 13px")}>
-                    <thead><tr style={css("text-align: left; color: #5b7064")}><th style={css(th)}>Store</th><th style={css(th)}>Published stock</th><th style={css(th)}>Sold today</th><th style={css(th)}>Before delivery</th><th style={css(th)}>Forecast tomorrow</th><th style={css(th)}>Planned</th><th style={css(th)}>New split</th><th style={css(th)}>Left after tomorrow</th></tr></thead>
+                    <thead><tr style={css("text-align: left; color: #5b7064")}><th style={css(th)}>Store</th><th style={css(th)}>Published stock</th><th style={css(th)}>Sold today</th><th style={css(th)}>Before delivery</th><th style={css(th)}>Forecast tomorrow</th><th style={css(th)} title="Forecast plus the bias cover: how far forecasts ran under actual demand on finished days">Plan for</th><th style={css(th)}>Planned</th><th style={css(th)}>New split</th><th style={css(th)}>Left after tomorrow</th></tr></thead>
                     <tbody>
                       {shownStores.map((s) => (
                         <tr key={s.store}>
-                          <td style={css(td + "; font-weight: 600")}>{s.store}</td><td style={css(td)}>{s.position}</td><td style={css(td)}>{Math.round(s.sold)}</td><td style={css(td)}>{Math.round(s.before)}</td><td style={css(td)}>{s.forecast}</td><td style={css(td)}>{s.peg}</td>
+                          <td style={css(td + "; font-weight: 600")}>{s.store}</td><td style={css(td)}>{s.position}</td><td style={css(td)}>{Math.round(s.sold)}</td><td style={css(td)}>{Math.round(s.before)}</td><td style={css(td)}>{s.forecast}</td><td style={css(td)}>{Math.round(s.need ?? s.forecast)}</td><td style={css(td)}>{s.peg}</td>
                           <td style={css(td + "; font-weight: 700; color: " + (s.change > 0 ? "#13573b" : s.change < 0 ? "#9a5b00" : "#10241b"))}>{s.proposed}{s.change !== 0 && <span style={css("font-weight: 500; font-size: 12px")}> ({s.change > 0 ? "+" : ""}{s.change})</span>}</td>
                           <td style={css(td + (s.short ? "; color: #9a2b12; font-weight: 700" : ""))}>{Math.round(s.after)}{s.short && " short"}</td>
                         </tr>
                       ))}
                       {it.flagged.map((g) => (
-                        <tr key={"g" + g.store} style={css("color: #5b7064")}><td style={css(td + "; font-weight: 600")}>{g.store}</td><td style={css(td)} colSpan={4}>{g.reason}</td><td style={css(td)}>{g.peg}</td><td style={css(td)}>{g.peg} (kept)</td><td style={css(td)}>—</td></tr>
+                        <tr key={"g" + g.store} style={css("color: #5b7064")}><td style={css(td + "; font-weight: 600")}>{g.store}</td><td style={css(td)} colSpan={5}>{g.reason}</td><td style={css(td)}>{g.peg}</td><td style={css(td)}>{g.peg} (kept)</td><td style={css(td)}>—</td></tr>
                       ))}
                     </tbody>
                   </table></div>
@@ -297,9 +298,10 @@ export default function UseCaseForecastChange() {
         <div style={css("display: flex; flex-wrap: wrap; gap: 18px; align-items: stretch")}>
           <div style={css("flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px")}>
             <p style={css("font-size: 13px; color: #cfe3d6")}>Lost sales across all {r.lines_replayed} next-day deliveries, at simulated shelf prices</p>
-            <div style={css("display: flex; height: 26px; border-radius: 6px; overflow: hidden")}><span style={css(`flex: ${r.lost_sales_avoided_usd}; background: #9fe3bd`)}></span><span style={css(`flex: ${r.lost_sales_planned_usd - r.lost_sales_avoided_usd}; background: #f0b866`)}></span></div>
-            <p style={css("font-size: 14px; color: #e6f3ea")}><strong style={css("color: #9fe3bd")}>{usd(r.lost_sales_avoided_usd)}</strong> avoided by re-splitting · <strong style={css("color: #f0b866")}>{needsSupply}</strong> needed more stock than any split could give</p>
-            <p style={css("font-size: 14px; color: #cfe3d6")}>The second number is the honest part. Moving units fixes a wrong split; it can’t create stock. Accord sends those lines to the Replenishment Lead instead of quietly shipping the plan.</p>
+            <div style={css("display: flex; height: 26px; border-radius: 6px; overflow: hidden")}><span style={css(`flex: ${rel.usd}; background: #9fe3bd`)}></span><span style={css(`flex: ${sug.usd}; background: #d9f2e3`)}></span><span style={css(`flex: ${r.lost_sales_planned_usd - r.lost_sales_avoided_usd}; background: #f0b866`)}></span></div>
+            <p style={css("font-size: 14px; color: #e6f3ea")}><strong style={css("color: #9fe3bd")}>{usd(rel.usd)}</strong> avoided by re-splits released overnight · <strong style={css("color: #d9f2e3")}>{usd(sug.usd)}</strong> more if the Replenishment Lead takes Accord’s partial re-splits · <strong style={css("color: #f0b866")}>{needsSupply}</strong> needed more stock than any split could give</p>
+            <p style={css("font-size: 13px; color: #cfe3d6")}>Accord plans for forecast plus a bias cover (17–24% across these nights; {Math.round(FC.cover * 100)}% on the night shown above): how far forecasts had run under actual demand on days already finished, so the correction never looks ahead.</p>
+            <p style={css("font-size: 14px; color: #cfe3d6")}>The last number is the honest part. Moving units fixes a wrong split; it can’t create stock. Accord sends those lines to the Replenishment Lead instead of quietly shipping the plan.</p>
           </div>
           <div style={css("flex: 1 1 300px; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px")}>
             {[[pct(r.split_change), `fewer units short on the ${r.split_lines} re-split lines`], [`${r.split_verdict.fewer} / ${r.split_verdict.same} / ${r.split_verdict.more}`, "re-splits: better / no change / worse"], [String(run["7"]), "lines escalated for more stock"], [String(run["1"]), "order lines sent to the Buyer first"]].map(([v, l]) => (

@@ -111,15 +111,15 @@ export const articles = [
   <h2>Estimates for your chain</h2>
   <p>Two use cases offer an estimate: your own number multiplied by a rate measured in the preview run. We only do this where the result comes from real demand. Stock & Replenishment and PO & Shipment Exceptions are measured on problems we planted, and how often those happen is specific to your chain, so we don’t scale them.</p>
   <table><thead><tr><th>Use case</th><th>Formula</th><th>Measured against</th></tr></thead><tbody>
-    <tr><td>Forecast Change Response</td><td>fresh sales delivered daily × {pc(IMPACT.forecast.rate.central, 2)} (nights ranged {pc(IMPACT.forecast.rate.low)}–{pc(IMPACT.forecast.rate.high)}, {IMPACT.forecast.rate.nights} nights)</td><td>store splits fixed two to four days ahead, which lost {pc(IMPACT.forecast.rate.baseline_lost_share)} of demand</td></tr>
-    <tr><td>Markdown & Clearance Review</td><td>fresh write-offs at cost × {pc(IMPACT.markdown.rate.central)} (nights ranged {pc(IMPACT.markdown.rate.low)}–{pc(IMPACT.markdown.rate.high)}, {IMPACT.markdown.rate.nights} nights)</td><td>keeping the full price; an upper estimate if you already mark down</td></tr>
+    <tr><td>Forecast Change Response</td><td>fresh sales delivered daily × {pc(IMPACT.forecast.rate.central, 2)} (nights ranged {pc(IMPACT.forecast.rate.low)}–{pc(IMPACT.forecast.rate.high)}, {IMPACT.forecast.rate.nights} nights)</td><td>store splits fixed two to four days ahead, which lost {pc(IMPACT.forecast.rate.baseline_lost_share)} of demand; counts only re-splits released overnight, not ones Accord only suggests</td></tr>
+    <tr><td>Markdown & Clearance Review</td><td>fresh write-offs at cost × {pc(IMPACT.markdown.rate.central)} (nights ranged {pc(IMPACT.markdown.rate.low)}–{pc(IMPACT.markdown.rate.high)}, {IMPACT.markdown.rate.nights} nights)</td><td>keeping the full price, each batch counted once; a fixed habit rule (30% off with 2 days left) lost margin on the same stock</td></tr>
   </tbody></table>
   {Object.entries(PROOF).map(([id, p]) => (
     <section key={id} id={id}>
       <h2>{p.name}</h2>
       <p>{p.scope}. <a href={p.href}>See the use case</a>.</p>
       <table><thead><tr><th>Number</th><th>What it measures</th><th>Rests on</th></tr></thead><tbody>
-        {p.items.map((x) => <tr key={x.l}><td><strong>{x.v}</strong></td><td>{x.l}</td><td><BasisChip basis={x.basis} /></td></tr>)}
+        {p.items.map((x) => <tr key={x.l}><td><strong>{x.v}</strong></td><td>{x.l}{x.vs && <><br /><em>{x.vs}</em></>}</td><td><BasisChip basis={x.basis} /></td></tr>)}
       </tbody></table>
     </section>
   ))}

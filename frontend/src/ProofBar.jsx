@@ -18,6 +18,7 @@ export default function ProofBar({ id }) {
             <p className="ar-impact-kind">{KIND[x.kind]}</p>
             <p className="ar-impact-value">{x.v}</p>
             <p className="ar-impact-label">{x.l}</p>
+            {x.vs && <p className="ar-impact-vs">{x.vs}</p>}
             <BasisChip basis={x.basis} />
           </div>
         ))}

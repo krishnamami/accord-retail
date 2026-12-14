@@ -280,6 +280,7 @@
 #accord-retail-preview .ar-impact-kind{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#13573b}
 #accord-retail-preview .ar-impact-value{font-size:36px;font-weight:700;color:#0c3f2a;line-height:1.1}
 #accord-retail-preview .ar-impact-label{font-size:14px;color:#3d5446;flex:1}
+#accord-retail-preview .ar-impact-vs{font-size:12.5px;line-height:1.45;color:#5a6b60;border-left:2px solid #c9d8cd;padding-left:8px;margin:0}
 #accord-retail-preview .ar-impact-source{font-size:13px;color:#5b7064}
 #accord-retail-preview .ar-impact-source a{color:#13573b}
 .ar-impact-chip{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:3px 9px;white-space:nowrap}
