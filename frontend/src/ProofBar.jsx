@@ -7,11 +7,12 @@ export function BasisChip({ basis }) {
   return <span className={"ar-impact-chip is-" + basis} title={b.desc}>{b.label}</span>;
 }
 
-export default function ProofBar({ id }) {
+export default function ProofBar({ id, title = "What it added up to", intro }) {
   const p = PROOF[id];
   return (
-    <section className="ar-impact" aria-label={"What we measured: " + p.name}>
-      <p className="ar-impact-scope"><strong>What we measured</strong> · {p.scope}</p>
+    <section className="ar-impact" aria-label={title + ": " + p.name}>
+      <h2 className="ar-impact-title">{title}</h2>
+      <p className="ar-impact-scope">{intro || p.scope}</p>
       <div className="ar-impact-grid">
         {p.items.map((x) => (
           <div className="ar-impact-item" key={x.l}>

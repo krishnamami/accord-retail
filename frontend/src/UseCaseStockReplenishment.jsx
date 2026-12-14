@@ -207,8 +207,6 @@ export default function UseCaseStockReplenishment() {
 <img src={heroImg} alt="Store associate scanning an empty shelf" style={css("flex: 1 1 340px; min-width: 0; width: 100%; height: auto; min-height: 280px; align-self: stretch; object-fit: cover; object-position: 30% center; display: block")} />
 </section>
 
-<ProofBar id="stock" />
-
 <section style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px")}>
 <div style={css("background: #fff; border: 1px solid #e3ebe5; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px")}><div style={css("width: 44px; height: 44px; border-radius: 12px; background: #e6f3ea; display: flex; align-items: center; justify-content: center")}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#13573b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 3h6v3H9z"/><path d="M7 4.5H5V21h14V4.5h-2"/><path d="m9 13.5 2 2 4-4"/></svg></div><h3 style={css("font-size: 17px; color: #0c3f2a")}>One true stock position</h3><p style={css("font-size: 14px; color: #3d5446")}>Counts, sales and open orders reconciled before any order is calculated.</p></div>
 <div style={css("background: #fff; border: 1px solid #e3ebe5; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px")}><div style={css("width: 44px; height: 44px; border-radius: 12px; background: #e6f3ea; display: flex; align-items: center; justify-content: center")}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#13573b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/><path d="M5 5v14M19 5v14"/><path d="m9 8 6 8M15 8l-6 8"/></svg></div><h3 style={css("font-size: 17px; color: #0c3f2a")}>Phantom stock caught</h3><p style={css("font-size: 14px; color: #3d5446")}>Stock on file that isn’t selling is checked before anyone reorders against it.</p></div>
@@ -323,6 +321,8 @@ export default function UseCaseStockReplenishment() {
 </div>
 </section>
 
+
+<ProofBar id="stock" />
 
 <section style={css("background: #0c3f2a; color: #fff; border-radius: 14px; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px; margin-top: 18px")}>
 <div style={css("display: flex; flex-direction: column; gap: 4px")}><h2 style={css("font-size: 24px")}>What the checks caught</h2><p style={css("font-size: 13px; color: #cfe3d6")}>Measured in a simulated pilot: 10 stores, 40 fresh products, three nightly runs, with known problems planted and every decision scored.</p></div>

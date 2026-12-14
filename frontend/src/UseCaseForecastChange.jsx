@@ -156,8 +156,6 @@ export default function UseCaseForecastChange() {
         <div style={css("flex: 1 1 380px; min-width: 0; min-height: 420px; position: relative; overflow: hidden; background: #0f1d27")}><FlowVisual /></div>
       </section>
 
-      <ProofBar id="forecast" />
-
       <section style={css("display: flex; flex-direction: column; gap: 18px; margin-top: 8px")}>
         <div style={css("display: flex; flex-direction: column; gap: 8px; max-width: 900px")}><h2 style={css("font-size: 30px; line-height: 1.15; color: #0c3f2a")}>Three Teams Wrote Tomorrow’s Delivery. Only One Saw the New Forecast.</h2><p style={css("font-size: 16px; color: #3d5446")}>A re-split looks like a planning decision, but it rests on other teams’ records. Accord reads all three, and sends each problem to the team that can fix it.</p></div>
         <div style={css("display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px")}>
@@ -293,8 +291,10 @@ export default function UseCaseForecastChange() {
         </div>
       </section>
 
+      <ProofBar id="forecast" title="What happened next" intro={`${FC.run.nights} review nights, 21 June – 2 July 2024: every decision replayed against the stock that actually left the shelf and the demand that actually came.`} />
+
       <section style={css("background: #0c3f2a; color: #fff; border-radius: 14px; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px; margin-top: 18px")}>
-        <div style={css("display: flex; flex-direction: column; gap: 4px")}><BasisChip basis="mixed" /><h2 style={css("font-size: 24px")}>What happened next</h2><p style={css("font-size: 14px; color: #cfe3d6")}>{FC.run.nights} review nights, 21 June – 2 July 2024: every decision replayed against the stock that actually left the shelf and the demand that actually came.</p></div>
+        <div style={css("display: flex; flex-direction: column; gap: 4px")}><BasisChip basis="mixed" /><h2 style={css("font-size: 24px")}>Where the lost sales went</h2></div>
         <div style={css("display: flex; flex-wrap: wrap; gap: 18px; align-items: stretch")}>
           <div style={css("flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px")}>
             <p style={css("font-size: 13px; color: #cfe3d6")}>Lost sales across all {r.lines_replayed} next-day deliveries, at simulated shelf prices</p>
