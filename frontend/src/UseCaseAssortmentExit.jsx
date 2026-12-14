@@ -50,21 +50,23 @@ function ShelfVisual() {
       <g fontFamily="system-ui, sans-serif" fill="#fff">
         <text x="24" y="34" fontSize="13" fontWeight="700">Store {c.store} · product {c.product} · last 8 weeks</text>
         <text x="24" y="52" fontSize="11" fill="#b9c8d1">Per day it ranks {c.ranks.per_day} percentile in its category.</text>
+        <text x="30" y="66" fontSize="9" fill="#9cc9f5">Units sold each week</text>
         {c.weeks.map((w, i) => {
-          const x = 30 + i * 42, h = 120 * w.sold / max;
+          const x = 30 + i * 42, h = 84 * w.sold / max, empty = 1 - w.in_stock;
           return (
             <g key={w.week}>
-              <rect x={x} y={70} width="28" height="120" rx="4" fill="#17303f" />
-              <rect x={x} y={70} width="28" height={120 * (1 - w.in_stock)} rx="4" fill="#5a2a1d" />
-              <rect x={x + 6} y={190 - h} width="16" height={h} rx="3" fill="#9fe3bd" />
-              <text x={x + 14} y="206" fontSize="9" fill="#b9c8d1" textAnchor="middle">{w.week}</text>
+              <rect x={x} y={84} width="28" height="84" rx="3" fill="#15293a" />
+              {h > 0 && <rect x={x} y={168 - h} width="28" height={h} rx="3" fill="#9cc9f5" />}
+              <text x={x + 14} y={168 - h - 4} fontSize="9" fill="#e6eef2" textAnchor="middle">{w.sold ? w.sold.toFixed(1) : "0"}</text>
+              <text x={x + 14} y="181" fontSize="9" fill="#b9c8d1" textAnchor="middle">{w.week}</text>
+              <rect x={x} y={200} width="28" height="18" rx="3" fill="#f0b866" fillOpacity={0.12 + 0.88 * empty} />
+              <text x={x + 14} y="212.5" fontSize="9" fontWeight="700" textAnchor="middle" fill={empty > 0.5 ? "#2b1a05" : "#f6e7cc"}>{Math.round(empty * 100)}%</text>
             </g>
           );
         })}
-        <rect x="30" y="222" width="10" height="10" rx="2" fill="#9fe3bd" /><text x="46" y="231" fontSize="10" fill="#e6eef2">units sold</text>
-        <rect x="120" y="222" width="10" height="10" rx="2" fill="#5a2a1d" /><text x="136" y="231" fontSize="10" fill="#e6eef2">share of trading hours with an empty shelf</text>
-        <text x="24" y="262" fontSize="13" fontWeight="700" fill="#f0b866">Per hour it was on the shelf: {c.ranks.per_hour} percentile.</text>
-        <text x="24" y="282" fontSize="11" fill="#b9c8d1">Real FreshRetailNet sales · review {AE.review}</text>
+        <text x="30" y="195" fontSize="9" fill="#f0b866">Share of trading hours with an empty shelf</text>
+        <text x="24" y="250" fontSize="13" fontWeight="700" fill="#f0b866">Per hour it was on the shelf: {c.ranks.per_hour} percentile.</text>
+        <text x="24" y="270" fontSize="11" fill="#b9c8d1">Real FreshRetailNet sales · review {AE.review}</text>
       </g>
     </svg>
   );
