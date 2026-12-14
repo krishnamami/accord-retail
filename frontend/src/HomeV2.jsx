@@ -30,7 +30,7 @@ const OFFERINGS = [
     title: "Merchandise & Supply Planning",
     desc: "When tonight’s forecast moves, check every PO line arriving tomorrow against each store’s published stock, and re-split units between its stores before the DC cuts off. The supplier quantity never changes. At the monthly assortment review, separate unwanted products from ones that simply were not on the shelf.",
     cases: [{ name: "Forecast Change Response", status: "preview", q: "Keep tomorrow’s store split, re-split it, or escalate a stock-out?", href: "#ar-cases-forecast" },
-      { name: "Assortment Exit Review", status: "preview", q: "Cut this slow seller, restock it, or give it another month?", href: "#ar-cases-assortment" }],
+      { name: "Assortment Exit Review", status: "preview", q: "Cut this slow seller, restock it, or give it another month?", href: "/use-cases/assortment-exit-review" }],
     connected: "reads the store positions Inventory & Supply publishes; cancelled or mispegged lines go to the Buyer.",
     partner: true,
   },
@@ -238,7 +238,7 @@ const CASES = {
 };
 
 const ROLES = [
-  { role: "Category Manager", team: "Assortment", cadence: "Each month", q: "Should this slow seller leave the range, be restocked, or get another month?", gets: "An exit recommendation with the sales and availability evidence, plus the actions for replenishment, supply, pricing and planning.", proof: [AE.total.toLocaleString("en-US"), "store-products checked in our monthly Assortment preview"], href: "#ar-cases-assortment", useCase: "Assortment Exit Review" },
+  { role: "Category Manager", team: "Assortment", cadence: "Each month", q: "Should this slow seller leave the range, be restocked, or get another month?", gets: "An exit recommendation with the sales and availability evidence, plus the actions for replenishment, supply, pricing and planning.", proof: [AE.total.toLocaleString("en-US"), "store-products checked in our monthly Assortment preview"], href: "/use-cases/assortment-exit-review", useCase: "Assortment Exit Review" },
   { role: "Replenishment Lead", team: "Inventory Operations", q: "Which store orders go out tonight, and which stores are exposed?", gets: "Orders that need a check, with the stock, shipments and rule behind each.", proof: ["131", "cases routed in our PO & Shipment preview"], href: "#ar-cases", useCase: "Stock & Replenishment" },
   { role: "Buyer", team: "Procurement", q: "Which supplier lines are late or short, and what do I raise with the supplier?", gets: "Supplier lines that put stores at risk, ranked by the stores waiting on them.", proof: ["91", "cases routed in our PO & Shipment preview"], href: "#ar-cases-po", useCase: "PO & Shipment Exceptions" },
   { role: "DC Operations", team: "Receiving", q: "Does what arrived match what the supplier said it sent?", gets: "Receipts that don't match the ship notice, before stores count on them.", proof: ["58", "cases routed in our PO & Shipment preview"], href: "#ar-cases-po", useCase: "PO & Shipment Exceptions" },

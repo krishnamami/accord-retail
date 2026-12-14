@@ -22,7 +22,7 @@ const USE_CASE_GROUPS = [
     title: "Merchandise & Supply Planning",
     items: [
       { href: "#ar-cases-forecast", name: "Forecast Change Response", status: "Preview", blurb: "When tonight’s forecast moves, re-split tomorrow’s deliveries between stores before the DC cuts off." },
-      { href: "#ar-cases-assortment", name: "Assortment Exit Review", status: "Preview", blurb: "Tell slow sellers from empty shelves, and plan each exit with the teams it touches." },
+      { href: "/use-cases/assortment-exit-review", name: "Assortment Exit Review", status: "Preview", blurb: "Tell slow sellers from empty shelves, and plan each exit with the teams it touches." },
     ],
   },
   {
@@ -81,9 +81,9 @@ function UseCasesMenu() {
   );
 }
 
-export default function LandingPage() {
+export default function LandingPage({ useCase }) {
   const page = useRef(null);
-  useEffect(() => bindLandingPage(page.current), []);
+  useEffect(() => bindLandingPage(page.current, useCase), [useCase]);
   const requestReplay = () => {
     const dialog = page.current?.querySelector("dialog.ar-dialog:not([data-demo-dialog])");
     if (!dialog) return;
@@ -116,7 +116,7 @@ export default function LandingPage() {
         <p>Retail decisions your teams share. Accord connects evidence across your systems, applies your approved policies, and carries each decision to the next team.</p>
       </div>
       <nav aria-label="Inventory and supply"><h3>Inventory &amp; Supply</h3><a href="#ar-cases">Stock &amp; Replenishment</a><a href="#ar-cases-po">PO &amp; Shipment Exceptions</a></nav>
-      <nav aria-label="Merchandise and supply planning"><h3>Merchandise &amp; Supply Planning</h3><a href="#ar-cases-forecast">Forecast Change Response</a><a href="#ar-cases-assortment">Assortment Exit Review</a></nav>
+      <nav aria-label="Merchandise and supply planning"><h3>Merchandise &amp; Supply Planning</h3><a href="#ar-cases-forecast">Forecast Change Response</a><a href="/use-cases/assortment-exit-review">Assortment Exit Review</a></nav>
       <nav aria-label="Pricing and promotions"><h3>Pricing &amp; Promotions</h3><a href="#ar-cases-markdown">Markdown &amp; Clearance Review</a></nav>
       <nav aria-label="Resources"><h3>Resources</h3><a href="#ar-how">How it works</a><a href="/docs">Docs</a><a href="#ar-faq">FAQ</a></nav>
       <nav aria-label="Company"><h3>Company</h3><a href="#ar-offer">Contact</a><a href="#ar-offer">Request a replay</a><button type="button" className="ar-footer-link" data-preview="Privacy">Privacy</button><button type="button" className="ar-footer-link" data-preview="Terms">Terms</button></nav>

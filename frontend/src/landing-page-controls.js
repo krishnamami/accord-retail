@@ -1,7 +1,25 @@
 // Landing page controls: switch between the landing page and the use-case views by URL hash, and wire the dialogs.
-export function bindLandingPage(root) {
+// Use cases that have their own URL; old hash links forward there.
+const OWN_URL = { "#ar-cases-assortment": "/use-cases/assortment-exit-review" };
+
+export function bindLandingPage(root, forced) {
   const controller = new AbortController();
   const { signal } = controller;
+  if (!forced && OWN_URL[location.hash]) {
+    location.replace(OWN_URL[location.hash]);
+    return () => controller.abort();
+  }
+  if (forced) {
+    // On a use case's own page, links to other parts of the site go back to the home page.
+    root.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute("href");
+      event.preventDefault();
+      if (hash === forced) window.scrollTo(0, 0);
+      else location.assign(OWN_URL[hash] || "/" + hash);
+    }, { signal });
+  }
 
   const caseSection = root.querySelector("#ar-cases");
   const landing = root.querySelector("[data-landing]");
@@ -13,14 +31,15 @@ export function bindLandingPage(root) {
     "#ar-cases-assortment": "[data-assortment-usecase]",
   };
   function syncPage() {
-    const useCases = location.hash in useCaseViews;
+    const current = forced || location.hash;
+    const useCases = current in useCaseViews;
     caseSection.hidden = !useCases;
     landing.hidden = useCases;
     for (const [hash, selector] of Object.entries(useCaseViews)) {
-      caseSection.querySelector(selector).hidden = useCases ? location.hash !== hash : hash !== "#ar-cases";
+      caseSection.querySelector(selector).hidden = useCases ? current !== hash : hash !== "#ar-cases";
     }
     if (useCases || location.hash === "#ar-home" || !location.hash) {
-      if (location.hash) root.querySelector(".ar-nav").scrollIntoView();
+      if (location.hash && !forced) root.querySelector(".ar-nav").scrollIntoView();
       return;
     }
     const target = landing.querySelector(location.hash.replace(/[^#\w-]/g, ""));

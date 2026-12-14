@@ -79,7 +79,7 @@ export const PROOF = {
     ],
   },
   assortment: {
-    name: "Assortment Exit Review", href: "/#ar-cases-assortment",
+    name: "Assortment Exit Review", href: "/use-cases/assortment-exit-review",
     scope: `Monthly review back-tested (${B.cutoff}): ${n(AE.total)} store-products in 10 stores, judged against the next 5 weeks of real sales`,
     items: [
       { kind: "shelf", v: pc1(B.accord.top_half_share), l: `of Accord’s exit list went on to sell in the top half of its category: ${B.accord.top_half_next_5_weeks} of ${B.accord.n} products`, basis: "real",
