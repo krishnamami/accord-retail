@@ -10,6 +10,7 @@ export function bindLandingPage(root) {
     "#ar-cases-po": "[data-po-usecase]",
     "#ar-cases-markdown": "[data-markdown-usecase]",
     "#ar-cases-forecast": "[data-forecast-usecase]",
+    "#ar-cases-assortment": "[data-assortment-usecase]",
   };
   function syncPage() {
     const useCases = location.hash in useCaseViews;

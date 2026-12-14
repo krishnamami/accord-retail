@@ -5,6 +5,7 @@ import UseCaseStockReplenishment from "./UseCaseStockReplenishment.jsx";
 import UseCasePOExceptions from "./UseCasePOExceptions.jsx";
 import UseCaseMarkdown from "./UseCaseMarkdown.jsx";
 import UseCaseForecastChange from "./UseCaseForecastChange.jsx";
+import UseCaseAssortmentExit from "./UseCaseAssortmentExit.jsx";
 import HomeV2 from "./HomeV2.jsx";
 
 
@@ -21,6 +22,7 @@ const USE_CASE_GROUPS = [
     title: "Merchandise & Supply Planning",
     items: [
       { href: "#ar-cases-forecast", name: "Forecast Change Response", status: "Preview", blurb: "When tonight’s forecast moves, re-split tomorrow’s deliveries between stores before the DC cuts off." },
+      { href: "#ar-cases-assortment", name: "Assortment Exit Review", status: "Preview", blurb: "Tell slow sellers from empty shelves, and plan each exit with the teams it touches." },
     ],
   },
   {
@@ -104,6 +106,7 @@ export default function LandingPage() {
           <div className="ar-po-usecase" data-po-usecase hidden><UseCasePOExceptions /></div>
           <div className="ar-markdown-usecase" data-markdown-usecase hidden><UseCaseMarkdown /></div>
           <div className="ar-forecast-usecase" data-forecast-usecase hidden><UseCaseForecastChange /></div>
+          <div className="ar-assortment-usecase" data-assortment-usecase hidden><UseCaseAssortmentExit /></div>
         </div>
       </section>
     
@@ -113,7 +116,7 @@ export default function LandingPage() {
         <p>Retail decisions your teams share. Accord connects evidence across your systems, applies your approved policies, and carries each decision to the next team.</p>
       </div>
       <nav aria-label="Inventory and supply"><h3>Inventory &amp; Supply</h3><a href="#ar-cases">Stock &amp; Replenishment</a><a href="#ar-cases-po">PO &amp; Shipment Exceptions</a></nav>
-      <nav aria-label="Merchandise and supply planning"><h3>Merchandise &amp; Supply Planning</h3><a href="#ar-cases-forecast">Forecast Change Response</a></nav>
+      <nav aria-label="Merchandise and supply planning"><h3>Merchandise &amp; Supply Planning</h3><a href="#ar-cases-forecast">Forecast Change Response</a><a href="#ar-cases-assortment">Assortment Exit Review</a></nav>
       <nav aria-label="Pricing and promotions"><h3>Pricing &amp; Promotions</h3><a href="#ar-cases-markdown">Markdown &amp; Clearance Review</a></nav>
       <nav aria-label="Resources"><h3>Resources</h3><a href="#ar-how">How it works</a><a href="/docs">Docs</a><a href="#ar-faq">FAQ</a></nav>
       <nav aria-label="Company"><h3>Company</h3><a href="#ar-offer">Contact</a><a href="#ar-offer">Request a replay</a><button type="button" className="ar-footer-link" data-preview="Privacy">Privacy</button><button type="button" className="ar-footer-link" data-preview="Terms">Terms</button></nav>

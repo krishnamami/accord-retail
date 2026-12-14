@@ -1,0 +1,4 @@
+/* Assortment Exit Review use case page. Scoped to .ucae; shares the .ucs base styles and keyframes from use-case-stock.css. */
+#accord-retail-preview .ucae{gap:22px}
+@media (prefers-reduced-motion: reduce){#accord-retail-preview .ucae *{animation:none!important}}
+@media(max-width:720px){#accord-retail-preview .ucae nav[aria-label="Workbench queues"]{max-width:none!important;border-right:0!important;border-bottom:1px solid #e3ebe5}#accord-retail-preview .ucae h1{font-size:34px!important}}
