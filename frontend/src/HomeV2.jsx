@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./home-v2.css";
 import shelfPhoto from "./assets/stock-replenishment-hero.jpg";
 import markdownPhoto from "./assets/markdown-clearance-hero.jpg";
+import { AE } from "./use-case-assortment-data.js";
 
 // Landing page v2 (design canvas "Landing page · v2 (replay + pilot)"). Figures come from Accord's preview runs:
 // real FreshRetailNet sales with simulated supplier, price and batch data. Nothing here is an approved recommendation.
@@ -27,7 +28,7 @@ const OFFERINGS = [
   {
     key: "plan", label: "Merchandise & Supply Planning", icon: "M2 13h12M3 10l3-3 3 2 4-5", badge: "480 next-day lines re-checked",
     title: "Merchandise & Supply Planning",
-    desc: "When tonight’s forecast moves, check every PO line arriving tomorrow against each store’s published stock, and re-split units between its stores before the DC cuts off. The supplier quantity never changes.",
+    desc: "When tonight’s forecast moves, check every PO line arriving tomorrow against each store’s published stock, and re-split units between its stores before the DC cuts off. The supplier quantity never changes. At the monthly assortment review, separate unwanted products from ones that simply were not on the shelf.",
     cases: [{ name: "Forecast Change Response", status: "preview", q: "Keep tomorrow’s store split, re-split it, or escalate a stock-out?", href: "#ar-cases-forecast" },
       { name: "Assortment Exit Review", status: "preview", q: "Cut this slow seller, restock it, or give it another month?", href: "#ar-cases-assortment" }],
     connected: "reads the store positions Inventory & Supply publishes; cancelled or mispegged lines go to the Buyer.",
@@ -237,6 +238,7 @@ const CASES = {
 };
 
 const ROLES = [
+  { role: "Category Manager", team: "Assortment", cadence: "Each month", q: "Should this slow seller leave the range, be restocked, or get another month?", gets: "An exit recommendation with the sales and availability evidence, plus the actions for replenishment, supply, pricing and planning.", proof: [AE.total.toLocaleString("en-US"), "store-products checked in our monthly Assortment preview"], href: "#ar-cases-assortment", useCase: "Assortment Exit Review" },
   { role: "Replenishment Lead", team: "Inventory Operations", q: "Which store orders go out tonight, and which stores are exposed?", gets: "Orders that need a check, with the stock, shipments and rule behind each.", proof: ["131", "cases routed in our PO & Shipment preview"], href: "#ar-cases", useCase: "Stock & Replenishment" },
   { role: "Buyer", team: "Procurement", q: "Which supplier lines are late or short, and what do I raise with the supplier?", gets: "Supplier lines that put stores at risk, ranked by the stores waiting on them.", proof: ["91", "cases routed in our PO & Shipment preview"], href: "#ar-cases-po", useCase: "PO & Shipment Exceptions" },
   { role: "DC Operations", team: "Receiving", q: "Does what arrived match what the supplier said it sent?", gets: "Receipts that don't match the ship notice, before stores count on them.", proof: ["58", "cases routed in our PO & Shipment preview"], href: "#ar-cases-po", useCase: "PO & Shipment Exceptions" },
@@ -259,7 +261,7 @@ function WhoFor() {
               <p className="ar2-small ar2-muted">{r.team}</p>
               <h3>{r.role}</h3>
               <p className="ar2-role-q">“{r.q}”</p>
-              <p className="ar2-small"><strong>Each night:</strong> {r.gets}</p>
+              <p className="ar2-small"><strong>{r.cadence || "Each night"}:</strong> {r.gets}</p>
               {r.proof ? <p className="ar2-role-proof"><strong>{r.proof[0]}</strong> <span>{r.proof[1]}</span></p>
                 : <p className="ar2-role-proof"><Status kind="design" /></p>}
               <a href={r.href} className="ar2-link">{r.design ? "Join as a design partner →" : r.useCase + " →"}</a>
@@ -438,7 +440,7 @@ function Offer({ onRequest }) {
           <label>Name<input type="text" autoComplete="name" required /></label>
           <label>Work email<input type="email" autoComplete="email" required /></label>
           <label>Company and role<input type="text" autoComplete="organization" required /></label>
-          <label>Which decision?<select defaultValue="Store replenishment"><option>Store replenishment</option><option>Late or short supplier POs</option><option>Markdowns and clearance</option><option>Something else</option></select></label>
+          <label>Which decision?<select defaultValue="Store replenishment"><option>Store replenishment</option><option>Late or short supplier POs</option><option>Markdowns and clearance</option><option>Assortment exits and availability</option><option>Something else</option></select></label>
           <button type="submit" className="ar2-btn is-big">Request a replay</button>
           <p className="ar2-small ar2-muted">You talk directly with the team building Accord. We use these details only to reply about your replay, and agree the snapshot and data-sharing terms before anything is sent.</p>
         </form>
