@@ -3,6 +3,7 @@ import "./home-v2.css";
 import shelfPhoto from "./assets/stock-replenishment-hero.jpg";
 import markdownPhoto from "./assets/markdown-clearance-hero.jpg";
 import { AE } from "./use-case-assortment-data.js";
+import { IMPACT } from "./impact-data.js";
 
 // Landing page v2 (design canvas "Landing page · v2 (replay + pilot)"). Figures come from Accord's preview runs:
 // real FreshRetailNet sales with simulated supplier, price and batch data. Nothing here is an approved recommendation.
@@ -26,20 +27,19 @@ const OFFERINGS = [
     connected: "store positions published here are read by Pricing & Promotions before any markdown.",
   },
   {
-    key: "plan", label: "Merchandise & Supply Planning", icon: "M2 13h12M3 10l3-3 3 2 4-5", badge: "480 next-day lines re-checked",
+    key: "plan", label: "Merchandise & Supply Planning", icon: "M2 13h12M3 10l3-3 3 2 4-5",
+    badge: IMPACT.forecast.released_short_change + " fewer units short, same supplier order",
     title: "Merchandise & Supply Planning",
-    desc: "When tonight’s forecast moves, check every PO line arriving tomorrow against each store’s published stock, and re-split units between its stores before the DC cuts off. The supplier quantity never changes. At the monthly assortment review, separate unwanted products from ones that simply were not on the shelf.",
-    cases: [{ name: "Forecast Change Response", status: "preview", q: "Keep tomorrow’s store split, re-split it, or escalate a stock-out?", href: "#ar-cases-forecast" },
-      { name: "Assortment Exit Review", status: "preview", q: "Cut this slow seller, restock it, or give it another month?", href: "/use-cases/assortment-exit-review" }],
-    connected: "reads the store positions Inventory & Supply publishes; cancelled or mispegged lines go to the Buyer.",
-    partner: true,
+    desc: "Respond when plans change, without ordering more. Each night, when the forecast moves, tomorrow’s deliveries are re-split between stores before the DC cuts off: the supplier quantity never changes and no donor store drops below its buffer. Each month, slow sellers are told apart from products that were simply missing from the shelf, before anything leaves the range.",
+    cases: [{ name: "Forecast Change Response", q: "Keep tomorrow’s store split, re-split it, or escalate a stock-out?", href: "#ar-cases-forecast" },
+      { name: "Assortment Exit Review", q: "Cut this slow seller, restock it, or give it another month?", href: "/use-cases/assortment-exit-review" }],
+    connected: "reads the store positions Inventory & Supply publishes; every exit carries actions for Replenishment, Buying, Pricing and Demand Planning.",
   },
   {
     key: "pricing", label: "Pricing & Promotions", icon: "M8.5 1.5h5v5l-7 7-5-5zM11 4.5h.01", badge: "4,666 price decisions checked",
     title: "Pricing & Promotions",
     desc: "Set prices and markdowns that clear stock in time, inside your margin floors, without selling what replenishment is counting on. Every price is tested against a slow, normal and busy week with our own demand forecast.",
     cases: [{ name: "Markdown & Clearance Review", q: "Keep the price or mark down before stock expires, and how deep?", href: "#ar-cases-markdown" }],
-    more: "One more pricing use case is in design.",
     connected: "held when Inventory & Supply shows the same store and product at or below its reorder point.",
     partner: true,
   },
@@ -243,7 +243,7 @@ const ROLES = [
   { role: "Buyer", team: "Procurement", q: "Which supplier lines are late or short, and what do I raise with the supplier?", gets: "Supplier lines that put stores at risk, ranked by the stores waiting on them.", proof: ["91", "cases routed in our PO & Shipment preview"], href: "#ar-cases-po", useCase: "PO & Shipment Exceptions" },
   { role: "DC Operations", team: "Receiving", q: "Does what arrived match what the supplier said it sent?", gets: "Receipts that don't match the ship notice, before stores count on them.", proof: ["58", "cases routed in our PO & Shipment preview"], href: "#ar-cases-po", useCase: "PO & Shipment Exceptions" },
   { role: "Pricing & Merchandising", team: "Markdowns", q: "Mark down now, and how deep, without selling stock replenishment needs?", gets: "A price per store and product, tested against a slow, normal and busy week.", proof: ["4,666", "price decisions checked in our Markdown preview"], href: "#ar-cases-markdown", useCase: "Markdown & Clearance Review" },
-  { role: "Demand Planner", team: "Planning", q: "Tonight's forecast changed. Should tomorrow's delivery be split differently across stores?", gets: "Re-split proposals that never leave a donor store short.", href: "#ar-offer", useCase: "Forecast Change Response", design: true },
+  { role: "Demand Planner", team: "Planning", q: "Tonight's forecast changed. Should tomorrow's delivery be split differently across stores?", gets: "Re-splits within your policy that never order more and never leave a donor store below its buffer.", proof: [String(IMPACT.forecast.resplit), "re-splits released over 12 nights in our Forecast Change preview"], href: "#ar-cases-forecast", useCase: "Forecast Change Response" },
 ];
 
 function WhoFor() {

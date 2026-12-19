@@ -21,8 +21,8 @@ const USE_CASE_GROUPS = [
   {
     title: "Merchandise & Supply Planning",
     items: [
-      { href: "#ar-cases-forecast", name: "Forecast Change Response", status: "Preview", blurb: "When tonight’s forecast moves, re-split tomorrow’s deliveries between stores before the DC cuts off." },
-      { href: "/use-cases/assortment-exit-review", name: "Assortment Exit Review", status: "Preview", blurb: "Tell slow sellers from empty shelves, and plan each exit with the teams it touches." },
+      { href: "#ar-cases-forecast", name: "Forecast Change Response", blurb: "When tonight’s forecast moves, re-split tomorrow’s deliveries between stores before the DC cuts off." },
+      { href: "/use-cases/assortment-exit-review", name: "Assortment Exit Review", blurb: "Tell slow sellers from empty shelves, and plan each exit with the teams it touches." },
     ],
   },
   {
