@@ -44,11 +44,11 @@ function Icon({ d }) {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#13573b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 }
 
-function FlowVisual() {
+export function FlowVisual() {
   const t = [["22:00", "New forecast"], ["23:00", "Re-split released"], ["04:00", "DC picks"], ["06:00", "Stores receive"]];
   const box = (x, y, w, h, fill, stroke) => <rect x={x} y={y} width={w} height={h} rx="10" fill={fill} stroke={stroke} strokeWidth="1.5" />;
   return (
-    <svg viewBox="0 0 380 300" style={css("width: 100%; height: 100%; display: block")} role="img" aria-label="Overnight timeline: a new forecast at 22:00 shows store 151 running out; 7 units move from store 182 to store 151 before the DC picks at 04:00, and both stores receive at 06:00">
+    <svg viewBox="0 0 380 300" style={css("width: 100%; height: 100%; display: block")} role="img" aria-label="Overnight timeline: a new forecast at 22:00 shows store 151 running out; 14 units move from store 182 to store 151 before the DC picks at 04:00, and both stores receive at 06:00">
       <rect width="380" height="300" fill="#0f1d27" />
       <g fontFamily="system-ui, sans-serif" fill="#fff">
         <line x1="40" y1="40" x2="340" y2="40" stroke="#4b6473" strokeWidth="2" />

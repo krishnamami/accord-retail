@@ -183,6 +183,10 @@
 #accord-retail-preview .ar2-product{margin:0 0 4px;font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.01em;color:#2f8a5f}
 #accord-retail-preview .ar2-audience{color:#5b6b74}
 #accord-retail-preview .ar2-hero-copy h1{font-size:clamp(30px,3.7vw,44px);font-weight:600;line-height:1.12;max-width:38ch}
-#accord-retail-preview .ar2-visual-dark.is-stack{padding:24px 24px 64px}
-#accord-retail-preview .ar2-visual-dark.is-stack .ar2-cxsvg{width:100%;height:100%;max-width:440px}
-@media(max-width:620px){#accord-retail-preview .ar2-panel-media:has(.is-stack){min-height:460px}}
+#accord-retail-preview .ar2-planning{background:#0f1d27;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100%;padding:20px 10px;gap:14px}
+#accord-retail-preview .ar2-planning [role="group"]{display:flex;max-width:100%;border:1px solid #49616f;border-radius:12px;padding:4px;gap:4px}
+#accord-retail-preview .ar2-planning button{background:transparent;color:#d6e3ea;border:0;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;font-size:clamp(12px,1vw,14px);line-height:1.3;padding:10px}
+#accord-retail-preview .ar2-planning button[aria-pressed="true"]{background:#d4eedc;color:#0c3f2a}
+#accord-retail-preview .ar2-planning button:focus-visible{outline:2px solid #f0b866}
+#accord-retail-preview .ar2-planning-chart{width:min(100%,600px);aspect-ratio:380/300}
+#accord-retail-preview .ar2-planning .ar2-badge{position:static;text-align:center}

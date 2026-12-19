@@ -41,7 +41,7 @@ const td = "padding: 6px 8px; border-bottom: 1px solid #e3ebe5";
 const label = "font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #5b7064";
 const pctOf = (x) => Math.round(x * 1000) / 10 + "%";
 
-function ShelfVisual() {
+export function ShelfVisual() {
   const c = AE.cases.find((x) => x.q === "fix");
   const max = Math.max(...c.weeks.map((w) => w.sold), 1);
   return (
