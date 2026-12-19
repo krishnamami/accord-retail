@@ -57,23 +57,27 @@ const OFFERINGS = [
 function OfferingVisual({ k }) {
   if (k === "inv") return <img className="ar2-photo" src={shelfPhoto} alt="Store associate checking a shelf with a scanner" />;
   if (k === "plan") return (
-    <div className="ar2-visual-dark is-slate" role="img" aria-label="Tomorrow’s delivery re-split between stores after a forecast change">
-      <svg viewBox="0 0 360 240" className="ar2-cxsvg" aria-hidden="true">
-        <g fontFamily="system-ui, sans-serif" fontSize="12" textAnchor="middle" fill="#fff">
-          <text x="180" y="28" fontWeight="700" fontSize="13">Same PO line, new store split</text>
-          {[["Store A", 22, 28], ["Store B", 24, 18], ["Store C", 20, 24], ["Store D", 18, 14]].map(([n, a, b], i) => {
-            const x = 50 + i * 80;
-            return (
-              <g key={n}>
-                <rect x={x - 22} y={200 - a * 5} width="18" height={a * 5} rx="3" fill="#4b6473" />
-                <rect x={x + 4} y={200 - b * 5} width="18" height={b * 5} rx="3" fill={b > a ? "#2f8a5f" : "#f0b866"} />
-                <text x={x} y="220">{n}</text>
-              </g>
-            );
-          })}
-          <rect x="40" y="38" width="10" height="10" rx="2" fill="#4b6473" /><text x="80" y="47">Original</text>
-          <rect x="130" y="38" width="10" height="10" rx="2" fill="#2f8a5f" /><text x="168" y="47">Receives</text>
-          <rect x="220" y="38" width="10" height="10" rx="2" fill="#f0b866" /><text x="256" y="47">Donates</text>
+    <div className="ar2-visual-dark is-slate is-stack" role="img" aria-label="Nightly: tomorrow’s delivery re-split between stores after a forecast change. Monthly: a slow seller with weak sales per hour on the shelf exits, while one that was often off the shelf is restocked.">
+      <svg viewBox="0 0 360 350" className="ar2-cxsvg" aria-hidden="true">
+        <g fontFamily="system-ui, sans-serif" fontSize="11" textAnchor="middle" fill="#fff">
+          <text x="20" y="24" textAnchor="start" fontSize="9.5" fontWeight="700" fill="#9fd8b4" letterSpacing=".08em">NIGHTLY · FORECAST CHANGE RESPONSE</text>
+          <text x="20" y="42" textAnchor="start" fontWeight="700" fontSize="13">Same PO line, new store split</text>
+          <g textAnchor="start" fontSize="9.5" fill="#c9d6de"><rect x="20" y="51" width="8" height="8" rx="2" fill="#4b6473"/><text x="32" y="59">Plan</text><rect x="64" y="51" width="8" height="8" rx="2" fill="#2f8a5f"/><text x="76" y="59">Receives</text><rect x="130" y="51" width="8" height="8" rx="2" fill="#f0b866"/><text x="142" y="59">Gives</text></g>
+          <rect x="28" y="97" width="16" height="53" rx="3" fill="#4b6473"/><rect x="48" y="82" width="16" height="68" rx="3" fill="#2f8a5f"/><text x="46" y="165">Store A</text>
+          <rect x="108" y="92" width="16" height="58" rx="3" fill="#4b6473"/><rect x="128" y="107" width="16" height="43" rx="3" fill="#f0b866"/><text x="126" y="165">Store B</text>
+          <rect x="188" y="102" width="16" height="48" rx="3" fill="#4b6473"/><rect x="208" y="92" width="16" height="58" rx="3" fill="#2f8a5f"/><text x="206" y="165">Store C</text>
+          <rect x="268" y="107" width="16" height="43" rx="3" fill="#4b6473"/><rect x="288" y="117" width="16" height="33" rx="3" fill="#f0b866"/><text x="286" y="165">Store D</text>
+          <line x1="20" y1="182" x2="340" y2="182" stroke="#3a5262" strokeWidth="1"/>
+          <text x="20" y="204" textAnchor="start" fontSize="9.5" fontWeight="700" fill="#9fd8b4" letterSpacing=".08em">MONTHLY · ASSORTMENT EXIT REVIEW</text>
+          <text x="20" y="222" textAnchor="start" fontWeight="700" fontSize="13">Slow seller, or empty shelf?</text>
+          <g textAnchor="start" fontSize="9.5" fill="#c9d6de"><rect x="20" y="231" width="8" height="8" rx="2" fill="#4b6473"/><text x="32" y="239">Sales per day</text><rect x="104" y="231" width="8" height="8" rx="2" fill="#7fb8e8"/><text x="116" y="239">Sales per hour on the shelf</text></g>
+          <text x="20" y="266" textAnchor="start">Product X</text>
+          <rect x="86" y="255" width="46" height="8" rx="2" fill="#4b6473"/><rect x="86" y="266" width="50" height="8" rx="2" fill="#7fb8e8"/>
+          <rect x="266" y="256" width="74" height="18" rx="9" fill="#f0b866"/><text x="303" y="269" fill="#1b2e3c" fontWeight="700" fontSize="10.5">Exit</text>
+          <text x="20" y="302" textAnchor="start">Product Y</text>
+          <rect x="86" y="291" width="44" height="8" rx="2" fill="#4b6473"/><rect x="86" y="302" width="150" height="8" rx="2" fill="#7fb8e8"/>
+          <rect x="266" y="292" width="74" height="18" rx="9" fill="#2f8a5f"/><text x="303" y="305" fontWeight="700" fontSize="10.5">Restock</text>
+          <text x="20" y="334" textAnchor="start" fontSize="10" fill="#b9cbd6">Same weak sales per day; Product Y was often off the shelf.</text>
         </g>
       </svg>
     </div>

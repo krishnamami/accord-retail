@@ -183,3 +183,6 @@
 #accord-retail-preview .ar2-product{margin:0 0 4px;font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.01em;color:#2f8a5f}
 #accord-retail-preview .ar2-audience{color:#5b6b74}
 #accord-retail-preview .ar2-hero-copy h1{font-size:clamp(30px,3.7vw,44px);font-weight:600;line-height:1.12;max-width:38ch}
+#accord-retail-preview .ar2-visual-dark.is-stack{padding:24px 24px 64px}
+#accord-retail-preview .ar2-visual-dark.is-stack .ar2-cxsvg{width:100%;height:100%;max-width:440px}
+@media(max-width:620px){#accord-retail-preview .ar2-panel-media:has(.is-stack){min-height:460px}}
